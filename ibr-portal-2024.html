@@ -292,7 +292,7 @@ select.preset{padding:5px 8px;border:1px solid var(--border);border-radius:var(-
   .ct { flex-wrap: wrap; gap: 6px; }
   .cn { font-size: 13px; }
 
-  /* Detail panel grid: 2 col */
+  /* Detail panel grid: 2 col on tablet */
   .fg { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
 
   /* Forms: single column */
@@ -312,11 +312,26 @@ select.preset{padding:5px 8px;border:1px solid var(--border);border-radius:var(-
     margin: 0 !important;
   }
 
-  /* Analytics: 2-col KPI grid */
+  /* Analytics: 2-col KPI grid, 1-col an-grid */
   .kpi-grid { grid-template-columns: repeat(2,1fr) !important; }
+  .an-grid { grid-template-columns: 1fr !important; }
+
+  /* Analytics bar labels: flexible width */
+  .an-bar-label { width: auto !important; min-width: 70px !important; max-width: 120px !important; }
+
+  /* Leads board & stats */
+  .leads-board { grid-template-columns: 1fr !important; }
+  .lead-stats { grid-template-columns: 1fr 1fr !important; }
+
+  /* Client detail grid */
+  .clm-grid { grid-template-columns: 1fr !important; }
 
   /* Follow-up filter bar */
   #fctrl { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+
+  /* Tabs: horizontal scroll instead of wrapping */
+  .tabs { overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
 
   /* Ensure list always shows */
   #list { display: block !important; min-height: 60px; }
@@ -328,8 +343,45 @@ select.preset{padding:5px 8px;border:1px solid var(--border);border-radius:var(-
 }
 
 @media (max-width: 480px) {
-  .topnav { padding: 6px 10px !important; }
+  /* Topnav: hide extra buttons, keep hamburger + brand + search */
+  .topnav { padding: 6px 10px !important; gap: 4px !important; }
+  .btn-lo { display: none !important; }
+  #refreshBtn { display: none !important; }
+  .upill { display: none !important; }
+  .sw { flex: 1 !important; min-width: 0 !important; }
+  .sw input { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+
+  /* Single column everywhere on phone */
   .fg { grid-template-columns: 1fr !important; }
+  .fgr { grid-template-columns: 1fr !important; }
+  .kpi-grid { grid-template-columns: 1fr 1fr !important; }
+  .lead-stats { grid-template-columns: 1fr 1fr !important; }
+  .leads-board { grid-template-columns: 1fr !important; }
+  .an-grid { grid-template-columns: 1fr !important; }
+  .clm-grid { grid-template-columns: 1fr !important; }
+
+  /* Prevent any inline 2-col grids from overflowing */
+  [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Cards take full width */
+  .card { width: 100% !important; box-sizing: border-box !important; }
+
+  /* Leads columns: full width, stacked */
+  .lead-col { min-width: 0 !important; width: 100% !important; }
+
+  /* Analytics bar charts: prevent label overflow */
+  .an-bar-label { width: auto !important; min-width: 60px !important; font-size: 11px !important; }
+  .an-bar-wrap { min-width: 0 !important; flex: 1 !important; }
+
+  /* Filter controls wrap cleanly */
+  #fctrl { gap: 4px; }
+  #fctrl select, #fctrl input { font-size: 14px !important; }
+
+  /* New sale button: compact */
+  .btn-new { font-size: 11px !important; padding: 5px 8px !important; white-space: nowrap; }
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -3890,6 +3942,7 @@ function _setProdView(m){window._prodViewMode=m;renderAnalytics();}
   </div>
   <div style="padding:12px 20px;border-top:1px solid var(--border);margin-top:auto">
     <div id="mob-sync-status" style="font-size:11px;color:var(--text3);margin-bottom:10px"></div>
+    <button onclick="document.getElementById('refreshBtn').click();closeMobileMenu()" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:none;cursor:pointer;color:var(--text2);font-family:DM Sans,sans-serif;font-size:13px;margin-bottom:8px">⟳ Refresh data</button>
     <button onclick="logout();closeMobileMenu()" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:none;cursor:pointer;color:var(--text2);font-family:DM Sans,sans-serif;font-size:13px">Sign out</button>
   </div>
 </div>
